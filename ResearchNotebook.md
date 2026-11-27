@@ -322,3 +322,9 @@ _Literature: Sports Timetabling (24/11)_
 ***We're going with the circle method - it's much less risky with the deadline and fits our existing GA. The downside is that it can't reach every possible fixture list (for bigger leagues there are lots of structurally different round robins and the template only gives one kind), so the true optimum might be out of reach. We'll mention that as a limitation. AtMost/NoRepeat can still be broken, so we'll handle them with a penalty or repair - which gives us our penalty-vs-repair comparison again.***
 
 ***Possible benchmarks: NL4-NL10 (different sizes), the CIRC instances (made-up circular distances, also on Trick's site) and a real league we build ourselves (e.g. League of Ireland with real distances). Baselines: random search and a hill climber. Interesting experiment: run the GA with and without crossover to test the Verduin et al. claim.***
+
+====================================================================================================
+
+_Decision: Sports Timetabling (27/11)_
+
+***We're definitely going with the sports timetabling idea (TTP with the circle-method encoding). From here on we're splitting our time between building the software and putting the presentation together. We're feeling confident about the presentation - the problem is easy to explain, and we have a clear story to tell around the representation choice and the Verduin et al. critique.***
