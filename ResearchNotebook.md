@@ -328,3 +328,9 @@ _Literature: Sports Timetabling (24/11)_
 _Decision: Sports Timetabling (27/11)_
 
 ***We're definitely going with the sports timetabling idea (TTP with the circle-method encoding). From here on we're splitting our time between building the software and putting the presentation together. We're feeling confident about the presentation - the problem is easy to explain, and we have a clear story to tell around the representation choice and the Verduin et al. critique.***
+
+====================================================================================================
+
+_Software Submitted (04/12)_
+
+***The software is finished and submitted. We're satisfied with how our GA performed on the TTP instances, and there are some interesting insights in our results that we're looking forward to presenting on 11/12.***
