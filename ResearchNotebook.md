@@ -24,7 +24,7 @@ Notes
 
 ***Make sure we keep track of all of our tweaking/tuning of our optimisations***
 
-***He mentioned there might be some good Python libraries for GA, GE and GP. After a quick search, DEAP is the main Python library for GA and GP, and GRAPE (built on DEAP) for GE. However, the project criteria ban EA frameworks for any part of our system, so we've ruled these out and are implementing every EA component ourselves. They may still be useful as a reference for how others structure things.***
+***He mentioned there might be some good Python libraries for GA, GE and GP. After a quick search, DEAP (Fortin et al., 2012) is the main Python library for GA and GP, and GRAPE (de Lima et al., 2022), built on DEAP, for GE. However, the project criteria ban EA frameworks for any part of our system, so we've ruled these out and are implementing every EA component ourselves. They may still be useful as a reference for how others structure things.***
 
 ***Something we need to think about now - Data type for individuals in our population, necessary classes and components we'll need for things like comparing individuals, removing individuals from populations, selections techniques etc. Just need to think about these things for now.***
 
@@ -63,7 +63,7 @@ This week's lecture built on the GP introduction by looking at how Koza (1992) s
 
 ***Koza's usual parameters: population 500, 51 generations (gen 0 + 50), ~90% crossover, ~10% reproduction, ramped half-and-half initialisation, fitness-proportionate selection. James pointed out no mutation was used here.***
 
-***Pac-Man: GP evolves task priorities (eat pills, avoid monsters, chase blue monsters, collect fruit). The order of tests in the tree IS the strategy, and crossover reorders priorities by swapping subtrees. Pac-Man is deterministic; Ms. Pac-Man is not, so a single game becomes a noisy fitness case - Alhejali & Lucas averaged 5 games per agent during evolution and 100 for the final pick. Relevant to us: with a stochastic algorithm, one run tells you very little, which is the same reason the project needs 30 runs per configuration.***
+***Pac-Man: GP evolves task priorities (eat pills, avoid monsters, chase blue monsters, collect fruit). The order of tests in the tree IS the strategy, and crossover reorders priorities by swapping subtrees. Pac-Man is deterministic; Ms. Pac-Man is not, so a single game becomes a noisy fitness case - Alhejali & Lucas (2011) averaged 5 games per agent during evolution and 100 for the final pick. Relevant to us: with a stochastic algorithm, one run tells you very little, which is the same reason the project needs 30 runs per configuration.***
 
 ***Symbolic regression: examples included the quartic x^4 + x^3 + x^2 + x, constant creation (2.718x^2 + 3.1416x) using ephemeral random constants, cos 2x, sequence induction and Kepler's third law. Protected division `%` returns 1 when dividing by 0 so closure holds. The quartic has a Horner-form solution that only needs X, + and x - so a smaller function set can still be sufficient.***
 
@@ -77,7 +77,7 @@ Below are a few papers we came across while thinking about how to benchmark and 
 
 *Source 1 - Benchmarking Discrete Optimization Heuristics with IOHprofiler*
 
-`Doerr, C., Ye, F., Horesh, N., Wang, H., Shir, O.M. & Baeck, T. (2020). Benchmarking discrete optimization heuristics with IOHprofiler. Applied Soft Computing, 88, 106027. DOI: 10.1016/j.asoc.2019.106027`
+Doerr et al. (2020)
 
 ***From a first look, this paper puts together a set of discrete benchmark problems and runs baseline algorithms on them. OneMax is one of the problems, which is handy since that's what we've already started with.***
 
@@ -87,7 +87,7 @@ Below are a few papers we came across while thinking about how to benchmark and 
 
 *Source 2 - A Practical Tutorial on Nonparametric Statistical Tests*
 
-`Derrac, J., Garcia, S., Molina, D. & Herrera, F. (2011). A practical tutorial on the use of nonparametric statistical tests as a methodology for comparing evolutionary and swarm intelligence algorithms. Swarm and Evolutionary Computation, 1(1), 3-18. DOI: 10.1016/j.swevo.2011.02.002`
+Derrac et al. (2011)
 
 ***Seems to be the go-to guide for how to statistically compare EAs. It covers both pairwise comparisons (one algorithm vs another) and multiple comparisons (several at once).***
 
@@ -97,7 +97,7 @@ Below are a few papers we came across while thinking about how to benchmark and 
 
 *Source 3 - How Genetic Algorithms Really Work: Mutation and Hillclimbing*
 
-`Muehlenbein, H. (1992). How genetic algorithms really work: Mutation and hillclimbing. In Parallel Problem Solving from Nature 2 (PPSN II), pp. 15-26.`
+Muehlenbein (1992)
 
 ***This paper is commonly credited as the source of the 1/n per-bit mutation rate (where n is the length of the bit string).***
 
@@ -117,9 +117,9 @@ _Progress & Design Decisions (15/11)_
 
 ***Knapsack fitness: the slides suggest a score of 0 for overweight solutions. We instead penalise in proportion to the excess weight (penalty = best value/weight ratio, so adding weight never pays off). Reason: a flat 0 gives the GA no gradient to follow back towards feasible solutions. Need to back this up with a source or an experiment.***
 
-***Tournament selection: the slides describe picking the two best from one tournament; we run two separate tournaments of size 3, one per parent. Need to justify (Goldberg & Deb 1991).***
+***Tournament selection: the slides describe picking the two best from one tournament; we run two separate tournaments of size 3, one per parent. Need to justify (Goldberg & Deb, 1991).***
 
-***Open decision: GA vs GP for the project. Leaning GA since the code and benchmarks (IOHprofiler, Pisinger knapsack) are already lined up, but waiting until later to decide.***
+***Open decision: GA vs GP for the project. Leaning GA since the code and benchmarks (IOHprofiler: Doerr et al., 2020; knapsack: Pisinger, 2005) are already lined up, but waiting until later to decide.***
 
 
 _Week 4: Grammatical Evolution 
@@ -181,7 +181,7 @@ Genome: `58 183 74 22 98 41 129 205 66 150`
 
 ***It runs out of codons before the tree is finished. After all 12 codons we have `b / 0.1 <op> <expr> <op> <expr> <op> <expr> <op> <expr>` - still 8 non-terminals left. Too many even codons read by `<expr>` keep picking `<expr><op><expr>`, so the tree keeps growing instead of closing off.***
 
-***Options: mark the individual invalid and give it the worst fitness, or "wrap" - go back to the start of the genome and keep reading codons (O'Neill & Ryan 2001). Wrapping normally has a limit on how many times it can happen.***
+***Options: mark the individual invalid and give it the worst fitness, or "wrap" - go back to the start of the genome and keep reading codons (O'Neill & Ryan, 2001). Wrapping normally has a limit on how many times it can happen.***
 
 ***Would wrapping save this one? No - checked with a script (`exercises/ge_mapper.py`) and it still hadn't finished after 3 wraps. Re-reading the same codons keeps picking the recursive option, so it just grows forever. That's why you cap the number of wraps and mark it invalid after that.***
 
@@ -191,11 +191,11 @@ _Project Proposal: Fantasy Premier League Squad Selection (16/11)_
 
 ***Idea: use our GA to pick the best 15-player FPL squad (2 GK, 5 DEF, 5 MID, 3 FWD) within the £100m budget. It's basically a constrained knapsack problem, so it builds directly on the knapsack code we already have. We both play FPL, which makes it interesting for us.***
 
-***Related work: Aribo (2024) used a GA for FPL team selection on the 2023-24 season (MSc thesis, NOVA IMS). Ramezani & Dinh used integer programming on the same season - an ILP solution gives us the true optimum to measure our GA against.***
+***Related work: Aribo (2024) used a GA for FPL team selection on the 2023-24 season (MSc thesis, NOVA IMS). Ramezani & Dinh (2025) used integer programming on the same season - an ILP solution gives us the true optimum to measure our GA against.***
 
-***Data: vaastav/Fantasy-Premier-League on GitHub - free historical player data and points for each season.***
+***Data: vaastav/Fantasy-Premier-League on GitHub (Anand, 2026) - free historical player data and points for each season.***
 
-***Benchmarks: FPL seasons as our sports problems, plus Pisinger's knapsack instances as the external benchmark with published results. Baselines: random search and a hill climber.***
+***Benchmarks: FPL seasons as our sports problems, plus Pisinger's (2005) knapsack instances as the external benchmark with published results. Baselines: random search and a hill climber.***
 
 ***Possible enhancement: a repair operator for squads that break the budget/position rules, compared against our current penalty approach (ablation).***
 
@@ -203,7 +203,7 @@ _Project Proposal: Fantasy Premier League Squad Selection (16/11)_
 
 *Review of the FPL idea against the project spec (17/11)*
 
-***Literature: there isn't much. Most EA work on FPL is theses and blog posts, and the serious work uses integer programming or MDPs (e.g. Matthews et al., AAAI 2012), not GAs. Our published-results comparison would have to come from Pisinger, not FPL. Still need to double-check the Aribo and Ramezani & Dinh references.***
+***Literature: there isn't much. Most EA work on FPL is theses and blog posts, and the serious work uses integer programming or MDPs (e.g. Matthews et al., 2012), not GAs. Our published-results comparison would have to come from Pisinger, not FPL. Still need to double-check the Aribo (2024) and Ramezani & Dinh (2025) references.***
 
 ***GA/GP/GE: picking a squad is a natural GA problem, but it isn't a program or expression, so forcing GP or GE onto it would look artificial. The only natural way in is to evolve a points-prediction formula with GP/GE (symbolic regression on player stats) and let the GA pick the squad from it. That's a lot of extra work before 04/12. The spec only asks for "an EA", though, so a strong GA on its own would still be fine.***
 
@@ -217,13 +217,13 @@ _Project Idea: Exam Timetabling (19/11)_
 
 ***Idea: assign every exam to a time slot so that no student has two exams at the same time (hard constraint), while spreading each student's exams out as much as possible (soft constraint). It's a real problem every university has to solve each term.***
 
-***Benchmark: the Carter/Toronto exam timetabling instances (e.g. car91, hec92, sta83, yor83) - real university data, used for ~30 years, so best-known results are published for every instance. The standard cost is the "proximity cost": a student with exams 1, 2, 3, 4 or 5 slots apart adds 16, 8, 4, 2 or 1, summed over all students and divided by the number of students. Lower is better.***
+***Benchmark: the Carter/Toronto exam timetabling instances (Carter et al., 1996), e.g. car91, hec92, sta83, yor83 - real university data, used for ~30 years, so best-known results are published for every instance. The standard cost is the "proximity cost": a student with exams 1, 2, 3, 4 or 5 slots apart adds 16, 8, 4, 2 or 1, summed over all students and divided by the number of students. Lower is better.***
 
 ***GA role: evolve the timetable directly. Each individual is a whole timetable (one gene per exam, the value is its slot), not a student - the students are just fixed data used to score it. Clashes are handled with a penalty or a repair operator, so our planned penalty-vs-repair ablation carries straight over.***
 
-***GP role: evolve the rule that builds a timetable instead of the timetable itself. A builder takes the unscheduled exam with the highest score under the rule and puts it in its best clash-free slot, until all exams are placed. The rule is a tree built from exam features like number of conflicts, number of students and number of free slots left. Hand-made rules like "most conflicted exam first" are the baselines. Bader-El-Den, Poli & Fatima (2009) did this with grammar-based GP.***
+***GP role: evolve the rule that builds a timetable instead of the timetable itself. A builder takes the unscheduled exam with the highest score under the rule and puts it in its best clash-free slot, until all exams are placed. The rule is a tree built from exam features like number of conflicts, number of students and number of free slots left. Hand-made rules like "most conflicted exam first" are the baselines. Bader-El-Den et al. (2009) did this with grammar-based GP.***
 
-***GE role: evolve the same kind of rule, but from an integer genome mapped through a grammar (like our GE mapper). The genome is evolved with GA operators and decodes into a GP-style program, so GE ties all three together. Sabar et al. used a GE hyper-heuristic on the same Carter instances.***
+***GE role: evolve the same kind of rule, but from an integer genome mapped through a grammar (like our GE mapper). The genome is evolved with GA operators and decodes into a GP-style program, so GE ties all three together. Sabar et al. (2013) used a GE hyper-heuristic on the same Carter instances.***
 
 ***Worked toy example (5 exams, 6 students, 4 slots): a GA crossover + one mutation reached the optimal timetable (cost 12.67 per student), while the hand-made rule gave 16.0 and our GP and GE rules both gave 14.0. One parent looked perfect on proximity but had a clash, which showed the clash penalty has to dominate the fitness.***
 
@@ -303,17 +303,17 @@ _Project Idea: Sports Fixtures (24/11)_
 
 _Literature: Sports Timetabling (24/11)_
 
-***Easton, Nemhauser & Trick (2001) - "The Traveling Tournament Problem: Description and Benchmarks" (PATAT, Springer LNCS). This is the paper that defined the TTP, based on scheduling Major League Baseball to cut down on travel. It introduced the NL instances (real National League team locations). Michael Trick's website has kept track of the best-known results for these for over 20 years, so this is our external benchmark with published results.***
+***Easton et al. (2001) - this is the paper that defined the TTP, based on scheduling Major League Baseball to cut down on travel. It introduced the NL instances (real National League team locations). Michael Trick's website (Trick, 2022) has kept track of the best-known results for these for over 20 years, so this is our external benchmark with published results.***
 
-***Khelifa, Boughaci & Aimeur - a GA for the TTP with a new crossover operator, a constructive algorithm to build starting schedules and a heuristic for ordering the rounds. They report beating earlier methods on all the NL instances. Good one to compare against since it's a GA like ours.***
+***Khelifa et al. (2020) - a GA for the TTP with a new crossover operator, a constructive algorithm to build starting schedules and a heuristic for ordering the rounds. They report beating earlier methods on all the NL instances. Good one to compare against since it's a GA like ours.***
 
-***Biajoli & Lorena (2006) - a GA combined with simulated annealing on the "mirrored" TTP (the second half of the season is the first half again with home/away swapped). There's also a GA with a swapping method on the same variant (arXiv 1704.04879).***
+***Biajoli & Lorena (2006) - a GA combined with simulated annealing on the "mirrored" TTP (the second half of the season is the first half again with home/away swapped). There's also a GA with a swapping method on the same variant (Rutjanisarakul & Jiarasuksakun, 2017).***
 
-***Verduin et al. (2023, 2024) - "Too Constrained for Genetic Algorithms, too Hard for Evolutionary Computing: the Traveling Tournament Problem". They argue the constraints are so tight that you can barely generate a valid schedule at random, which makes standard GAs hard to apply. This is a really useful paper for us - it's a critical view we can argue with, and it tells us the representation is the most important design decision.***
+***Verduin et al. (2023) - they argue the constraints are so tight that you can barely generate a valid schedule at random, which makes standard GAs hard to apply. This is a really useful paper for us - it's a critical view we can argue with, and it tells us the representation is the most important design decision.***
 
 ***Anagnostopoulos et al. (2006) - TTSA, a simulated annealing approach that's one of the strongest methods on the TTP. Its moves (swap two teams, swap two rounds, swap home/away) could work as our mutation operators. Still need to double-check this reference.***
 
-***Van Bulck & Goossens (2023) - "The International Timetabling Competition on Sports Timetabling (ITC2021)", European Journal of Operational Research 308(3). Double round robin instances with lots of different constraint types. Most of the strong entries used simulated annealing, iterated local search or fix-and-optimize. Probably too much work to fit in before 04/12 (XML format, lots of constraint types), so it's an optional extra.***
+***Van Bulck & Goossens (2023) - the paper on the sports timetabling competition, ITC2021. Double round robin instances with lots of different constraint types. Most of the strong entries used simulated annealing, iterated local search or fix-and-optimize. Probably too much work to fit in before 04/12 (XML format, lots of constraint types), so it's an optional extra.***
 
 ***We like the idea - there's plenty of literature, there's a proper benchmark with best-known results, and a GA fits it well. It also answers the "why not just use integer programming?" question that FPL had, because the TTP is hard enough that some of the bigger instances still don't have proven optimal solutions.***
 
@@ -341,3 +341,61 @@ _Post Demo Reflections (11/12)_
 ***Overall we were very happy with how our demo went. We got to explain our design decisions and why we made them to the judges, who appeared happy with our level of knowledge and understanding. One main downfall during the demo was we did not understand what some of our libraries in requirements.txt were doing, although we understood they were all used in the creation of the results graphs. James highlighted to us that although these libraries did not affect the core software in the project, we should still have understood their purpose since they were going to be in our requirements.txt file. We enjoyed talking to James about our design decisions, Muhammad about our GA and how we built it and Kashif about some of our core functions such as the distance calculationn function. If we were to change anything, we'd understand every single dependancy our project has, and perhaps investigate how GE would have performed on this problem since Muhammad seemed to think it would have faired well against a problem like this.***
 
 ***Also updated our AI appendix in design.md's Appendix A. This appendix can be referred to for our Ai declaration of use throughout this project.***
+
+====================================================================================================
+
+_References_
+
+Alhejali, A.M. and Lucas, S.M. (2011) 'Using a training camp with genetic programming to evolve Ms Pac-Man agents', *IEEE Conference on Computational Intelligence and Games (CIG 2011)*, IEEE, pp. 118-125.
+
+Anagnostopoulos, A., Michel, L., Van Hentenryck, P. and Vergados, Y. (2006) 'A simulated annealing approach to the traveling tournament problem', *Journal of Scheduling*, 9(2), pp. 177-193.
+
+Anand, V. (2026) *Fantasy-Premier-League* [dataset]. Available at: https://github.com/vaastav/Fantasy-Premier-League.
+
+Aribo, A. (2024) *Machine Learning: Applying Genetic Algorithms for Budget Management & Team Composition in Fantasy Premier League (FPL)*. MSc thesis. Universidade NOVA de Lisboa. Available at: https://run.unl.pt/bitstream/10362/175289/1/TCDMAA3429.pdf.
+
+Bader-El-Den, M., Poli, R. and Fatima, S. (2009) 'Evolving timetabling heuristics using a grammar-based genetic programming hyper-heuristic framework', *Memetic Computing*, 1(3), pp. 205-219.
+
+Biajoli, F.L. and Lorena, L.A.N. (2006) 'Mirrored traveling tournament problem: an evolutionary approach', *IBERAMIA-SBIA 2006*, LNCS 4140, Springer, pp. 208-217.
+
+Carter, M.W., Laporte, G. and Lee, S.Y. (1996) 'Examination timetabling: algorithmic strategies and applications', *Journal of the Operational Research Society*, 47(3), pp. 373-383.
+
+de Lima, A., Carvalho, S., Dias, D.M., Naredo, E., Sullivan, J.P. and Ryan, C. (2022) 'GRAPE: grammatical algorithms in Python for evolution', *Signals*, 3(3), pp. 642-663.
+
+Derrac, J., Garcia, S., Molina, D. and Herrera, F. (2011) 'A practical tutorial on the use of nonparametric statistical tests as a methodology for comparing evolutionary and swarm intelligence algorithms', *Swarm and Evolutionary Computation*, 1(1), pp. 3-18.
+
+Doerr, C., Ye, F., Horesh, N., Wang, H., Shir, O.M. and Baeck, T. (2020) 'Benchmarking discrete optimization heuristics with IOHprofiler', *Applied Soft Computing*, 88, 106027.
+
+Easton, K., Nemhauser, G. and Trick, M. (2001) 'The traveling tournament problem description and benchmarks', *Principles and Practice of Constraint Programming (CP 2001)*, LNCS 2239, Springer, pp. 580-584.
+
+Fortin, F.-A., De Rainville, F.-M., Gardner, M.-A., Parizeau, M. and Gagne, C. (2012) 'DEAP: evolutionary algorithms made easy', *Journal of Machine Learning Research*, 13, pp. 2171-2175.
+
+Goldberg, D.E. and Deb, K. (1991) 'A comparative analysis of selection schemes used in genetic algorithms', *Foundations of Genetic Algorithms*, 1, pp. 69-93.
+
+Khelifa, M., Boughaci, D. and Aimeur, E. (2020) 'A new approach based on graph matching and evolutionary approach for sport scheduling problem', *Intelligent Decision Technologies*, 14(4), pp. 565-580.
+
+Koza, J.R. (1992) *Genetic Programming: On the Programming of Computers by Means of Natural Selection*. Cambridge, MA: MIT Press.
+
+Matthews, T., Ramchurn, S.D. and Chalkiadakis, G. (2012) 'Competing with humans at fantasy football: team formation in large partially-observable domains', *Proceedings of AAAI-12*, pp. 1394-1400.
+
+Muehlenbein, H. (1992) 'How genetic algorithms really work: I. Mutation and hillclimbing', *Parallel Problem Solving from Nature 2 (PPSN II)*, Elsevier, pp. 15-26.
+
+Nicolau, M. (2017) 'Understanding grammatical evolution: initialisation', *Genetic Programming and Evolvable Machines*, 18(4), pp. 467-507.
+
+O'Neill, M. and Ryan, C. (2001) 'Grammatical evolution', *IEEE Transactions on Evolutionary Computation*, 5(4), pp. 349-358.
+
+Pisinger, D. (2005) 'Where are the hard knapsack problems?', *Computers & Operations Research*, 32(9), pp. 2271-2284.
+
+Ramezani, D. and Dinh, T. (2025) 'A data-driven framework for team selection in Fantasy Premier League', arXiv:2505.02170.
+
+Rutjanisarakul, T. and Jiarasuksakun, T. (2017) 'A sport tournament scheduling by genetic algorithm with swapping method', arXiv:1704.04879.
+
+Ryan, C. and Azad, R.M.A. (2003) 'Sensible initialisation in Chorus', *Genetic Programming (EuroGP 2003)*, LNCS 2610, Springer, pp. 394-403.
+
+Sabar, N.R., Ayob, M., Kendall, G. and Qu, R. (2013) 'Grammatical evolution hyper-heuristic for combinatorial optimization problems', *IEEE Transactions on Evolutionary Computation*, 17(6), pp. 840-861.
+
+Trick, M. (2022) *Challenge Traveling Tournament Instances*. Available at: https://mat.tepper.cmu.edu/TOURN.
+
+Van Bulck, D. and Goossens, D. (2023) 'The international timetabling competition on sports timetabling (ITC2021)', *European Journal of Operational Research*, 308(3), pp. 1249-1267.
+
+Verduin, K., Thomson, S.L. and van den Berg, D. (2023) 'Too constrained for genetic algorithms, too hard for evolutionary computing: the traveling tournament problem', *Proc. IJCCI 2023 (ECTA)*, SciTePress, pp. 246-257.
