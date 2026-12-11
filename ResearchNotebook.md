@@ -334,3 +334,8 @@ _Decision: Sports Timetabling (27/11)_
 _Software Submitted (04/12)_
 
 ***The software is finished and submitted. We're satisfied with how our GA performed on the TTP instances, and there are some interesting insights in our results that we're looking forward to presenting on 11/12.***
+
+====================================================================================================
+
+_Post Demo Reflections (11/12)_
+***Overall we were very happy with how our demo went. We got to explain our design decisions and why we made them to the judges, who appeared happy with our level of knowledge and understanding. One main downfall during the demo was we did not understand what some of our libraries in requirements.txt were doing, although we understood they were all used in the creation of the results graphs. James highlighted to us that although these libraries did not affect the core software in the project, we should still have understood their purpose since they were going to be in our requirements.txt file. We enjoyed talking to James about our design decisions, Muhammad about our GA and how we built it and Kashif about some of our core functions such as the distance calculationn function. If we were to change anything, we'd understand every single dependancy our project has, and perhaps investigate how GE would have performed on this problem since Muhammad seemed to think it would have faired well against a problem like this.***
